@@ -1,0 +1,57 @@
+﻿<Window x:Class="Annuaire.Views.EditSalarieWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Modifier un salarié" Height="400" Width="400"
+        WindowStartupLocation="CenterScreen">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Orientation="Vertical" Margin="0 0 0 10">
+            <Label Content="Nom :" />
+            <TextBox x:Name="NomTextBox" Width="250"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="1" Orientation="Vertical" Margin="0 0 0 10">
+            <Label Content="Prénom :" />
+            <TextBox x:Name="PrenomTextBox" Width="250"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="2" Orientation="Vertical" Margin="0 0 0 10">
+            <Label Content="Téléphone fixe :" />
+            <TextBox x:Name="FixeTextBox" Width="250"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="3" Orientation="Vertical" Margin="0 0 0 10">
+            <Label Content="Téléphone portable :" />
+            <TextBox x:Name="PortableTextBox" Width="250"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="4" Orientation="Vertical" Margin="0 0 0 10">
+            <Label Content="Email :" />
+            <TextBox x:Name="EmailTextBox" Width="250"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="5" Orientation="Vertical" Margin="0 0 0 10">
+            <Label Content="Service :" />
+            <ComboBox x:Name="ServiceComboBox" DisplayMemberPath="Nom" SelectedValuePath="Id" Width="250"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="6" Orientation="Vertical" Margin="0 0 0 10">
+            <Label Content="Site :" />
+            <ComboBox x:Name="SiteComboBox" DisplayMemberPath="Ville" SelectedValuePath="Id" Width="250"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="7" Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button Content="Enregistrer" Width="100" Margin="5" Click="Save_Click"/>
+            <Button Content="Annuler" Width="100" Margin="5" Click="Cancel_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>

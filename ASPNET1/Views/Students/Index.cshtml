@@ -1,0 +1,48 @@
+﻿@model IEnumerable<ASPNET1.Models.Entities.Student>
+
+<h2>Liste des étudiants</h2>
+
+@if (User.Identity?.IsAuthenticated ?? false)
+{
+    <p>
+        <a asp-action="Create" class="btn btn-primary">Ajouter un étudiant</a>
+    </p>
+}
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Nom</th>
+            <th>Âge</th>
+            <th>Classe</th>
+            @if (User.Identity?.IsAuthenticated ?? false)
+            {
+                <th>Actions</th>
+            }
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Name</td>
+                <td>@item.Age</td>
+                <td>@item.Email</td>
+                @if (User.Identity?.IsAuthenticated ?? false)
+                {
+                    <td>
+                        <a asp-action="Edit" asp-route-id="@item.Id">Modifier</a> |
+                        <a asp-action="Details" asp-route-id="@item.Id">Détails</a> |
+                        <a asp-action="Delete" asp-route-id="@item.Id">Supprimer</a>
+                    </td>
+                }
+                else
+                {
+                    <td>
+                        <a asp-action="Details" asp-route-id="@item.Id">Détails</a>
+                    </td>
+                }
+            </tr>
+        }
+    </tbody>
+</table>

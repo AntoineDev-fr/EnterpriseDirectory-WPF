@@ -1,0 +1,100 @@
+﻿<Window x:Class="Annuaire.Views.AdminDashboard"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Dashboard Admin"
+        Height="700" Width="1000"
+        WindowStartupLocation="CenterScreen">
+
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Gestion des salariés -->
+        <GroupBox Header="Salariés" Grid.Row="0" Margin="0 0 0 10">
+            <DockPanel>
+                <!-- Barre de boutons + filtres -->
+                <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0 0 0 5">
+                    <Button Content="Ajouter" Click="AjouterSalarie_Click" Margin="5"/>
+                    <Button Content="Modifier" Click="ModifierSalarie_Click" Margin="5"/>
+                    <Button Content="Supprimer" Click="SupprimerSalarie_Click" Margin="5"/>
+                    <Button Content="Générer 5 aléatoires" Click="GenererSalaries_Click" Margin="5"/>
+                    <Button Content="Exporter PDF" Click="ExporterPdf_Click" Margin="5"/>
+
+                    <Label Content="Site :" VerticalAlignment="Center"/>
+                    <ComboBox x:Name="SiteFilter" Width="150" Margin="5"
+                              SelectionChanged="FilterChanged"
+                              DisplayMemberPath="Ville" SelectedValuePath="Id"/>
+
+                    <Label Content="Service :" VerticalAlignment="Center"/>
+                    <ComboBox x:Name="ServiceFilter" Width="150" Margin="5"
+                              SelectionChanged="FilterChanged"
+                              DisplayMemberPath="Nom" SelectedValuePath="Id"/>
+
+                    <Label Content="Nom :" VerticalAlignment="Center"/>
+                    <TextBox x:Name="NameFilter" Width="200" Margin="5"
+                             TextChanged="FilterChanged"/>
+                </StackPanel>
+
+                <!-- Grille salariés -->
+                <DataGrid x:Name="SalariesGrid"
+                          AutoGenerateColumns="False"
+                          IsReadOnly="True"
+                          SelectionMode="Single">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="50"/>
+                        <DataGridTextColumn Header="Nom" Binding="{Binding Nom}" Width="*"/>
+                        <DataGridTextColumn Header="Prénom" Binding="{Binding Prenom}" Width="*"/>
+                        <DataGridTextColumn Header="Email" Binding="{Binding Email}" Width="*"/>
+                        <DataGridTextColumn Header="Service" Binding="{Binding Service.Nom}" Width="*"/>
+                        <DataGridTextColumn Header="Site" Binding="{Binding Site.Ville}" Width="*"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </DockPanel>
+        </GroupBox>
+
+        <!-- Gestion des sites -->
+        <GroupBox Header="Sites" Grid.Row="1" Margin="0 0 0 10">
+            <DockPanel>
+                <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0 0 0 5">
+                    <Button Content="Ajouter" Click="AjouterSite_Click" Margin="5"/>
+                    <Button Content="Modifier" Click="ModifierSite_Click" Margin="5"/>
+                    <Button Content="Supprimer" Click="SupprimerSite_Click" Margin="5"/>
+                </StackPanel>
+
+                <DataGrid x:Name="SitesGrid"
+                          AutoGenerateColumns="False"
+                          IsReadOnly="True"
+                          SelectionMode="Single">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="50"/>
+                        <DataGridTextColumn Header="Ville" Binding="{Binding Ville}" Width="*"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </DockPanel>
+        </GroupBox>
+
+        <!-- Gestion des services -->
+        <GroupBox Header="Services" Grid.Row="2">
+            <DockPanel>
+                <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0 0 0 5">
+                    <Button Content="Ajouter" Click="AjouterService_Click" Margin="5"/>
+                    <Button Content="Modifier" Click="ModifierService_Click" Margin="5"/>
+                    <Button Content="Supprimer" Click="SupprimerService_Click" Margin="5"/>
+                </StackPanel>
+
+                <DataGrid x:Name="ServicesGrid"
+                          AutoGenerateColumns="False"
+                          IsReadOnly="True"
+                          SelectionMode="Single">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="50"/>
+                        <DataGridTextColumn Header="Nom" Binding="{Binding Nom}" Width="*"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </DockPanel>
+        </GroupBox>
+    </Grid>
+</Window>

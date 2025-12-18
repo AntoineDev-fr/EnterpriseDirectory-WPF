@@ -1,0 +1,14 @@
+﻿@model ASPNET1.Models.Entities.Student
+
+<h2>Supprimer l’étudiant</h2>
+
+<div>
+    <p>Êtes-vous sûr de vouloir supprimer cet étudiant ?</p>
+    <p><strong>@Model.Name</strong></p>
+</div>
+
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger">Supprimer</button>
+    <a asp-action="Index" class="btn btn-secondary">Annuler</a>
+</form>
